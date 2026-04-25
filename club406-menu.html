@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Club 406 — Cocktail Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #0a0804;
+      --deep: #12100d;
+      --amber: #c8893a;
+      --gold: #e8c97e;
+      --cream: #f5ede0;
+      --smoke: #2a2520;
+      --muted: #7a6a58;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--black);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.07'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 60px 40px 80px;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      text-align: center;
+      margin-bottom: 56px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .header-rule {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .header-rule::before,
+    .header-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--amber), transparent);
+    }
+    .diamond {
+      width: 8px; height: 8px;
+      background: var(--amber);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .club-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 12vw, 96px);
+      letter-spacing: 0.18em;
+      line-height: 1;
+      color: var(--cream);
+      text-shadow: 0 0 60px rgba(200, 137, 58, 0.25);
+    }
+
+    .club-number { color: var(--amber); }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 15px;
+      letter-spacing: 0.35em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+    .menu-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      margin-top: 8px;
+      opacity: 0.75;
+    }
+
+    .footer-rule { margin-top: 24px; }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.5em;
+      color: var(--amber);
+      text-align: center;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+
+    /* ── DRINK CARDS ── */
+    .drink {
+      position: relative;
+      padding: 36px 0;
+      border-bottom: 1px solid rgba(200, 137, 58, 0.15);
+      opacity: 0;
+    }
+
+    .drink:last-of-type { border-bottom: none; }
+    .drink:nth-child(1) { animation: fadeUp 1s ease 0.5s forwards; }
+    .drink:nth-child(2) { animation: fadeUp 1s ease 0.75s forwards; }
+    .drink:nth-child(3) { animation: fadeUp 1s ease 1s forwards; }
+
+    .drink-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 64px;
+      color: rgba(200, 137, 58, 0.1);
+      position: absolute;
+      top: 20px;
+      right: 0;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .drink-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .drink-base {
+      font-size: 11px;
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 14px;
+    }
+
+    .drink-desc {
+      font-size: 17px;
+      line-height: 1.75;
+      color: rgba(245, 237, 224, 0.7);
+      font-weight: 300;
+      font-style: italic;
+      max-width: 520px;
+    }
+
+    .drink-tag {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--amber);
+      padding: 4px 12px;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ── FOOD SECTION ── */
+    .food-section {
+      margin-top: 64px;
+      border-top: 1px solid rgba(200, 137, 58, 0.15);
+      padding-top: 12px;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.25s forwards;
+    }
+
+    .food-category {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.5em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin: 28px 0 0;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      margin-top: 64px;
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.4s forwards;
+    }
+
+    .footer-text {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(122, 106, 88, 0.5);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .glow {
+      position: fixed;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(200,137,58,0.07) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="page">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-rule"><div class="diamond"></div></div>
+      <div class="club-name">Club <span class="club-number">406</span></div>
+      <div class="subtitle">Craft Cocktail Experience</div>
+      <div class="menu-date">April 25, 2025</div>
+      <div class="header-rule footer-rule"><div class="diamond"></div></div>
+    </div>
+
+    <!-- COCKTAILS SECTION -->
+    <div class="section-label">— Cocktails —</div>
+
+    <div class="drinks-list">
+
+      <!-- 1 -->
+      <div class="drink">
+        <div class="drink-number">01</div>
+        <div class="drink-name">Taro Colada</div>
+        <div class="drink-base">Rum · Taro · Coconut</div>
+        <div class="drink-desc">
+          A sun-drenched voyage into the unexpected. Our rum-forward reimagining of the classic piña colada swaps pineapple for the earthy, velvet sweetness of taro — blended smooth with coconut cream and kissed with a hint of lime. Familiar in spirit. Entirely its own.
+        </div>
+        <span class="drink-tag">Signature</span>
+      </div>
+
+      <!-- 2 -->
+      <div class="drink">
+        <div class="drink-number">02</div>
+        <div class="drink-name">The Missionary's Downfall</div>
+        <div class="drink-base">Rum · Mint · Honey · Peach · 406 Twist</div>
+        <div class="drink-desc">
+          Born from the golden age of tiki and reborn at Club 406. The classic rum-and-mint original is elevated here with our house peach honey syrup and a secret botanical finishing touch — something we're keeping between you and the bartender. Order it. Find out.
+        </div>
+        <span class="drink-tag">Tiki Classic · Club 406 Edition</span>
+      </div>
+
+      <!-- 3 -->
+      <div class="drink">
+        <div class="drink-number">03</div>
+        <div class="drink-name">The Milkmaid</div>
+        <div class="drink-base">Tequila · Cucumber · Milky Sweetness · Citrus</div>
+        <div class="drink-desc">
+          Cool. Unapologetically green. A fan favorite built for those who believe cucumber deserves the spotlight. Blanco tequila meets fresh-pressed cucumber juice, a gentle milky sweetness, bright lime, and a whisper of agave — silky, garden-fresh, and utterly refreshing. For cucumber lovers. You know who you are.
+        </div>
+        <span class="drink-tag">Fan Favorite</span>
+      </div>
+
+    </div>
+
+    <!-- FOOD MENU -->
+    <div class="food-section">
+      <div class="section-label" style="opacity:1; animation:none; margin-bottom: 36px;">— Kitchen —</div>
+
+      <div class="food-category">Appetizer</div>
+
+      <div class="drink" style="animation: fadeUp 1s ease 1.3s forwards;">
+        <div class="drink-number">01</div>
+        <div class="drink-name">Esquites</div>
+        <div class="drink-base">Street Corn · Cotija · Lime</div>
+        <div class="drink-desc">
+          Mexican street corn served off the cob — roasted kernels tossed in crema, dusted with cotija cheese, and finished with a squeeze of fresh lime. A perfect opening act.
+        </div>
+        <span class="drink-tag">Appetizer</span>
+      </div>
+
+      <div class="food-category" style="margin-top: 12px;">Mains</div>
+
+      <div class="drink" style="animation: fadeUp 1s ease 1.45s forwards;">
+        <div class="drink-number">02</div>
+        <div class="drink-name">Chipotle Chicken Tacos</div>
+        <div class="drink-base">Blue Corn Tortilla · Chipotle · Chicken</div>
+        <div class="drink-desc">
+          Smoky chipotle-marinated chicken, slow-cooked and folded into handmade blue corn tortillas. Rich, bold, and built to satisfy.
+        </div>
+        <span class="drink-tag">Main</span>
+      </div>
+
+      <div class="drink" style="animation: fadeUp 1s ease 1.6s forwards;">
+        <div class="drink-number">03</div>
+        <div class="drink-name">Chicken Heart Tacos</div>
+        <div class="drink-base">Blue Corn Tortilla · Offal · Herbs</div>
+        <div class="drink-desc">
+          Tender chicken hearts — grilled over high heat, seasoned simply, served on blue corn tortillas. For the adventurous. For the initiated. For those who know.
+        </div>
+        <span class="drink-tag">Main · Chef's Choice</span>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="header-rule" style="margin-bottom: 20px;"><div class="diamond"></div></div>
+      <div class="footer-text">Please drink responsibly &nbsp;·&nbsp; Club 406</div>
+    </div>
+
+  </div>
+</body>
+</html>
